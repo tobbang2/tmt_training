@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+# 실제 운동 메모(개인 기록)는 저장소에 올리지 않는다
+tests/fixtures/memos.txt
+tests/fixtures/memos.report.txt
+tests/fixtures/memos.expect.json
+*.tsbuildinfo

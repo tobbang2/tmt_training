@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #121316;
+  --color-card: #1B1D22;
+  --color-line: rgba(255, 255, 255, 0.06);
+  --color-fg: #EDEDEF;
+  --color-sub: #8E929F;
+  --color-accent: #4ADE80;
+  --color-warn: #F59E0B;
+  --color-error: #F87171;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --kb: 0px;
+  --bar-h: 72px;
+}
+
+html, body, #root {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+/* 하단 입력창: 키보드 위로 올라가고, 키보드가 없을 때는 홈 인디케이터를 피한다 */
+.input-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--kb);
+  padding-bottom: max(env(safe-area-inset-bottom), 10px);
+}
+.kb-open .input-bar {
+  padding-bottom: 8px;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* iOS 확대를 막으려면 입력 글자는 16px 이상 */
+input, textarea, select {
+  font-size: 16px;
+}
